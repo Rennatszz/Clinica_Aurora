@@ -1,0 +1,19 @@
+Coloque nesta pasta as capturas de tela do Supabase, com estes nomes:
+
+SEMANA 3 — estrutura e testes
+  01_criacao_executada.png        script 01 executado sem erros
+  02_tabelas_table_editor.png     as 8 tabelas no Table Editor
+  03_estrutura_consulta.png       colunas e restrições da tabela consulta
+  teste_T01.png ... teste_T16.png  um print por teste do 04_testes.sql (Partes 1 e 2),
+                                   mostrando a mensagem de erro (T12 mostra sucesso)
+
+SEMANA 4 — dados, consultas e manipulação
+  04_populacao_executada.png      script 02 executado sem erros
+  05_contagem_registros.png       total de registros por tabela
+  consulta_01.png ... consulta_12.png  resultado de cada consulta do 03_consultas.sql
+  manipulacao_M1.png ... manipulacao_M6.png  cada operação e sua confirmação
+
+DESAFIO (opcional)
+  desafio_D1_view.png, desafio_D2_cte.png, desafio_D3_transacao.png, desafio_D4_explain.png
+
+Apague este arquivo depois de adicionar as capturas.
