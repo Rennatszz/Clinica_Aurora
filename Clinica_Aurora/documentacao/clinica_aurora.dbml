@@ -1,0 +1,77 @@
+// Cole em https://dbdiagram.io/d  (Import / editor DBML)
+
+Table paciente {
+  id_paciente bigint [pk, increment]
+  nome varchar(120) [not null]
+  cpf char(11) [not null, unique]
+  data_nascimento date [not null]
+  telefone varchar(20) [not null]
+  email varchar(120) [not null]
+}
+
+Table profissional {
+  id_profissional bigint [pk, increment]
+  nome varchar(120) [not null]
+  registro_conselho varchar(20) [not null, unique]
+  telefone varchar(20) [not null]
+  email varchar(120) [not null]
+  ativo boolean [not null, default: true]
+}
+
+Table especialidade {
+  id_especialidade bigint [pk, increment]
+  nome varchar(80) [not null, unique]
+  descricao text
+}
+
+Table profissional_especialidade {
+  id_profissional bigint [not null]
+  id_especialidade bigint [not null]
+  indexes {
+    (id_profissional, id_especialidade) [pk]
+  }
+}
+
+Table sala {
+  id_sala bigint [pk, increment]
+  numero varchar(10) [not null, unique]
+  andar int [not null]
+  ativa boolean [not null, default: true]
+}
+
+Table consulta {
+  id_consulta bigint [pk, increment]
+  id_paciente bigint [not null]
+  id_profissional bigint [not null]
+  id_especialidade bigint [not null]
+  id_sala bigint [not null]
+  data_hora_inicio timestamp [not null]
+  data_hora_fim timestamp [not null]
+  situacao varchar(20) [not null, default: 'AGENDADA']
+  observacao text
+}
+
+Table procedimento {
+  id_procedimento bigint [pk, increment]
+  nome varchar(120) [not null, unique]
+  descricao text
+  valor_referencia numeric(10,2) [not null]
+}
+
+Table consulta_procedimento {
+  id_consulta bigint [not null]
+  id_procedimento bigint [not null]
+  quantidade int [not null, default: 1]
+  valor_cobrado numeric(10,2) [not null]
+  indexes {
+    (id_consulta, id_procedimento) [pk]
+  }
+}
+
+Ref: profissional_especialidade.id_profissional > profissional.id_profissional [delete: cascade]
+Ref: profissional_especialidade.id_especialidade > especialidade.id_especialidade [delete: restrict]
+Ref: consulta.id_paciente > paciente.id_paciente [delete: restrict]
+Ref: consulta.id_sala > sala.id_sala [delete: restrict]
+Ref: consulta.(id_profissional, id_especialidade) > profissional_especialidade.(id_profissional, id_especialidade) [delete: restrict]
+Ref: consulta_procedimento.id_consulta > consulta.id_consulta [delete: cascade]
+Ref: consulta_procedimento.id_procedimento > procedimento.id_procedimento [delete: restrict]
